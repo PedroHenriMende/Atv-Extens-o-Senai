@@ -1,0 +1,611 @@
+/* --- FUNDO E NAVEGAÇÃO --- */
+#page-home {
+    /* Gradiente moderno de fundo */
+    background: linear-gradient(135deg, #FFF9E6 0%, #FFE4B5 100%);
+    display: block; /* Tira o flex center do global.css para a home fluir de cima para baixo */
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); /* Efeito de vidro */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--orange);
+}
+
+.btn-login {
+    background: transparent;
+    color: var(--orange);
+    border: 2px solid var(--orange);
+    padding: 10px 20px;
+}
+
+.btn-rellu-nav {
+    background: linear-gradient(45deg, #8A2BE2, #4B0082); /* Roxo tecnologia */
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 4px 10px rgba(138, 43, 226, 0.4);
+}
+
+/* --- HERO SECTION (A ÁREA DE DESTAQUE) --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 5%;
+    min-height: 60vh;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 500px;
+    text-align: left;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    color: #333;
+}
+
+.highlight {
+    color: var(--orange);
+    text-decoration: underline;
+    text-decoration-color: var(--yellow);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    color: #555;
+}
+
+.btn-start {
+    background-color: var(--orange);
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border-radius: 30px;
+    box-shadow: 0 8px 0 #CC7000;
+    animation: pulse 2s infinite;
+}
+
+/* Animação do bonequinho/imagem flutuante */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.floating-element {
+    font-size: 5rem;
+    background: white;
+    padding: 40px;
+    border-radius: 50%;
+    box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3);
+    border: 5px solid var(--yellow);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- ONDA E TRILHA --- */
+.wave {
+    display: block;
+    width: 100%;
+    margin-top: -50px;
+}
+
+.trilha-section {
+    background-color: #ffffff;
+    padding: 50px 5%;
+    text-align: center;
+    min-height: 50vh;
+}
+
+.trilha-section h2 {
+    color: var(--orange);
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Os botões de nível continuam parecidos, mas melhorados */
+.level-btn {
+    background-color: var(--white);
+    border: 3px solid var(--orange);
+    color: var(--orange);
+    padding: 30px 20px;
+    font-size: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.level-btn.locked {
+    background-color: var(--locked-gray);
+    border-color: #999;
+    color: #666;
+    box-shadow: none;
+}
+
+/* --- CHAT DA RELLU --- */
+.rellu-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #8A2BE2;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.rellu-header {
+    background: linear-gradient(45deg, #8A2BE2, #4B0082);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.rellu-header button {
+    background: none;
+    padding: 0;
+    color: white;
+    box-shadow: none;
+    font-size: 1rem;
+}
+
+.rellu-messages {
+    height: 250px;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.msg { padding: 10px; border-radius: 10px; font-size: 0.9rem; max-width: 80%; }
+.msg.rellu { background: #f0e6fa; color: #4B0082; align-self: flex-start; }
+.msg.user { background: var(--orange-light); color: white; align-self: flex-end; }
+
+.rellu-input {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+.rellu-input input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.rellu-input button {
+    background: var(--orange);
+    color: white;
+    border-radius: 0;
+    padding: 10px 15px;
+    box-shadow: none;
+}
+/* --- PERFIL DO USUÁRIO --- */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    padding: 5px 15px 5px 5px;
+    border-radius: 30px;
+    border: 2px solid var(--orange-light);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-right: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.user-profile:hover {
+    transform: scale(1.05);
+}
+
+.avatar {
+    font-size: 1.5rem;
+    background: var(--bg-color);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--orange);
+}
+
+.user-name {
+    font-weight: bold;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+/* --- GALERIA DE IMAGENS --- */
+.gallery-section {
+    background-color: #ffffff;
+    padding: 20px 5% 50px;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    color: var(--orange);
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.img-block {
+    background: #f0f0f0;
+    height: 200px;
+    border-radius: 20px;
+    border: 3px dashed #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.img-block:hover {
+    transform: translateY(-10px);
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+/* --- ZONA DE JOGOS EXTRAS --- */
+.games-section {
+    background: linear-gradient(to bottom, #ffffff, #FFF9E6);
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.games-section h2 {
+    color: #8A2BE2; /* Roxo para diferenciar da trilha de estudo */
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.games-section p {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.game-card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 4px solid transparent;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.game-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.game-card.snake { border-color: #4CAF50; color: #4CAF50; }
+.game-card.snake:hover { background: #E8F5E9; box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3); }
+
+.game-card.maze { border-color: #2196F3; color: #2196F3; }
+.game-card.maze:hover { background: #E3F2FD; box-shadow: 0 10px 20px rgba(33, 150, 243, 0.3); }
+
+.game-card.memory { border-color: #E91E63; color: #E91E63; }
+.game-card.memory:hover { background: #FCE4EC; box-shadow: 0 10px 20px rgba(233, 30, 99, 0.3); }
+
+.game-card h3 {
+    font-size: 1.4rem;
+}
+
+/* --- ESTILOS DO MODAL DE PERFIL --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 2000;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    position: relative;
+    width: 90%;
+    max-width: 450px;
+    border: 5px solid var(--orange);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+    position: absolute; top: 15px; right: 15px;
+    background: none; border: none; font-size: 1.5rem;
+    cursor: pointer; box-shadow: none; padding: 0; color: #333;
+}
+
+.modal-content input {
+    width: 100%; padding: 15px; border-radius: 15px;
+    border: 3px solid #eee; font-size: 1.2rem; margin: 15px 0 25px;
+    text-align: center;
+}
+
+.modal-content input:focus { outline: none; border-color: var(--orange); }
+
+.avatar-selection-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 15px; margin-bottom: 30px;
+}
+
+.avatar-option {
+    font-size: 2.5rem; background: #f0f0f0; border-radius: 50%;
+    width: 60px; height: 60px; display: flex; justify-content: center; align-items: center;
+    border: 3px solid transparent; cursor: pointer; transition: 0.2s; padding: 0;
+}
+
+.avatar-option:hover { transform: scale(1.1); }
+.avatar-option.selected { border-color: var(--orange); background: #FFE4B5; transform: scale(1.1); box-shadow: 0 5px 15px rgba(255,140,0,0.4); }
+
+/* --- BOTÃO DE PERFIL NA NAVBAR --- */
+.user-profile { position: relative; }
+.edit-icon { position: absolute; bottom: -5px; right: 10px; font-size: 0.8rem; background: white; border-radius: 50%; padding: 2px; }
+
+/* --- SEÇÃO DO CINEMINHA --- */
+.video-section {
+    background: #1e1e2f; /* Cor escura para parecer um cinema */
+    color: white; padding: 60px 5%; text-align: center;
+    border-top: 10px dashed var(--yellow);
+}
+
+.video-section h2 { font-size: 2.5rem; color: var(--yellow); margin-bottom: 10px; }
+.video-section p { font-size: 1.2rem; margin-bottom: 30px; color: #ccc; }
+
+.video-container {
+    max-width: 800px; margin: 0 auto;
+    border-radius: 20px; overflow: hidden;
+    border: 5px solid white; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    aspect-ratio: 16 / 9; /* Mantém a proporção do vídeo */
+}
+
+.video-container iframe { width: 100%; height: 100%; }
+
+/* --- ANIMAÇÕES DIVERTIDAS --- */
+.bounce-in { animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.wiggle { animation: wiggle 2.5s infinite; }
+@keyframes wiggle {
+    0%, 7% { transform: rotateZ(0); }
+    15% { transform: rotateZ(-5deg); }
+    20% { transform: rotateZ(5deg); }
+    25% { transform: rotateZ(-5deg); }
+    30% { transform: rotateZ(3deg); }
+    35%, 100% { transform: rotateZ(0); }
+}
+
+/* --- RECOMPENSAS / LOOT BOX --- */
+.rewards-section {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    padding: 40px 5%;
+    text-align: center;
+    border-radius: 30px;
+    margin: 20px 5%;
+    box-shadow: 0 10px 20px rgba(255, 140, 0, 0.3);
+    color: white;
+}
+
+.rewards-section h2 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+.rewards-section p { font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; }
+
+.chest-container {
+    display: inline-block;
+    cursor: pointer;
+    background: white;
+    padding: 20px 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.chest-container:hover { transform: scale(1.05); }
+
+.chest { font-size: 5rem; margin-bottom: 10px; }
+.shake-chest { animation: shake 1.5s infinite; display: inline-block; }
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-5deg); }
+    20% { transform: translate(-3px, 0px) rotate(5deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(5deg); }
+    50% { transform: translate(-1px, 2px) rotate(-5deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-5deg); }
+    80% { transform: translate(-1px, -1px) rotate(5deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-5deg); }
+}
+
+/* Modal - Avatares Bloqueados */
+.avatar-option.locked {
+    background: #e0e0e0; cursor: not-allowed; opacity: 0.6; filter: grayscale(100%);
+}
+.avatar-option.locked:hover { transform: none; }
+
+/* --- ESPAÇO DOS PAIS --- */
+.parents-section {
+    background: #f8f9fa;
+    padding: 60px 5%;
+    text-align: center;
+    border-top: 5px solid #ddd;
+}
+
+.parents-section h2 { color: #2C3E50; font-size: 2rem; margin-bottom: 30px; }
+
+.parents-content {
+    max-width: 800px; margin: 0 auto; text-align: left;
+    background: white; padding: 40px; border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 8px solid var(--orange);
+}
+
+.parents-content p {
+    font-size: 1.1rem; color: #555; line-height: 1.8; margin-bottom: 20px;
+}
+/* --- RECOMPENSAS / LOOT BOX --- */
+.rewards-section {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    padding: 40px 5%;
+    text-align: center;
+    border-radius: 30px;
+    margin: 20px 5%;
+    box-shadow: 0 10px 20px rgba(255, 140, 0, 0.3);
+    color: white;
+}
+
+.rewards-section h2 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+.rewards-section p { font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; }
+
+.chest-container {
+    display: inline-block;
+    cursor: pointer;
+    background: white;
+    padding: 20px 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.chest-container:hover { transform: scale(1.05); }
+
+.chest { font-size: 5rem; margin-bottom: 10px; }
+.shake-chest { animation: shake 1.5s infinite; display: inline-block; }
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-5deg); }
+    20% { transform: translate(-3px, 0px) rotate(5deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(5deg); }
+    50% { transform: translate(-1px, 2px) rotate(-5deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-5deg); }
+    80% { transform: translate(-1px, -1px) rotate(5deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-5deg); }
+}
+
+/* Modal - Avatares Bloqueados */
+.avatar-option.locked {
+    background: #e0e0e0; cursor: not-allowed; opacity: 0.6; filter: grayscale(100%);
+}
+.avatar-option.locked:hover { transform: none; }
+
+/* --- ESPAÇO DOS PAIS --- */
+.parents-section {
+    background: #f8f9fa;
+    padding: 60px 5%;
+    text-align: center;
+    border-top: 5px solid #ddd;
+}
+
+.parents-section h2 { color: #2C3E50; font-size: 2rem; margin-bottom: 30px; }
+
+.parents-content {
+    max-width: 800px; margin: 0 auto; text-align: left;
+    background: white; padding: 40px; border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 8px solid #FF8C00;
+}
+
+.parents-content p {
+    font-size: 1.1rem; color: #555; line-height: 1.8; margin-bottom: 20px;
+}
+
+/* --- BOTÃO SECUNDÁRIO PARA AVISOS --- */
+.btn-secondary {
+    background-color: #d1d8e0;
+    color: #2f3640;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-secondary:hover {
+    background-color: #a5b1c2;
+    transform: translateY(-2px);
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobrinha Matemática</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/cobrinha.css">
+</head>
+<body id="page-cobrinha">
+    
+    <div class="container card game-container">
+        <header class="game-header">
+            <button class="btn-secondary btn-back" onclick="window.location.href='../index.html'">⬅ Voltar</button>
+            <h1>🐍 Cobrinha</h1>
+            <div class="score-board">Pontos: <span id="score">0</span></div>
+        </header>
+
+        <div class="problem-area">
+            <h2>Resolva: <span id="math-problem" class="highlight">?</span></h2>
+            <p>Coma a maçã com a resposta certa!</p>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <div id="game-over" class="hidden">
+                <h2>Fim de Jogo!</h2>
+                <p id="final-message"></p>
+                <button class="btn-primary" onclick="location.reload()">Jogar Novamente</button>
+            </div>
+        </div>
+
+        <div class="controls-hint">
+            Use as <strong>setas do teclado</strong> para mover a cobrinha!
+        </div>
+    </div>
+
+    <script src="../scripts/scriptCobrinha.js"></script>
+</body>
+</html>

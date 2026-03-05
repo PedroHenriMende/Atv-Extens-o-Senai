@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Matemática!</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="page-home">
+    
+    <div id="custom-alert-modal" class="modal hidden">
+        <div class="modal-content bounce-in" style="text-align: center; max-width: 400px;">
+            <div id="custom-alert-icon" style="font-size: 4rem; margin-bottom: 10px;">🔔</div>
+            <h2 id="custom-alert-title" style="color: #2C3E50; margin-bottom: 10px;">Aviso</h2>
+            <p id="custom-alert-message" style="font-size: 1.2rem; margin-bottom: 20px;">Mensagem vai aqui.</p>
+            
+            <div class="modal-buttons" style="display: flex; justify-content: center; gap: 15px;">
+                <button id="custom-alert-cancel" class="btn-secondary hidden">Cancelar</button>
+                <button id="custom-alert-ok" class="btn-primary">Entendi!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal hidden">
+        <div class="modal-content bounce-in">
+            <button class="close-btn" onclick="toggleProfile()">❌</button>
+            <h2>Crie seu Herói! 🦸‍♂️</h2>
+            <p>Como devemos te chamar?</p>
+            <input type="text" id="hero-name-input" placeholder="Digite seu nome mágico...">
+            
+            <p>Seus Avatares (Jogue para ganhar mais!):</p>
+            <div class="avatar-selection-grid" id="avatar-grid"></div>
+            
+            <button class="btn-primary" onclick="saveProfile()">Salvar e Jogar!</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">🚀 Aventuras SENAI</div>
+        <div class="nav-links">
+            <div class="user-profile" onclick="toggleProfile()">
+                <span class="avatar" id="display-avatar">🦊</span>
+                <span class="user-name" id="display-name">Herói</span>
+                <span class="edit-icon">✏️</span>
+            </div>
+            <button class="btn-rellu-nav wiggle" onclick="toggleRellu()">✨ Falar com Rellu</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>A matemática nunca foi tão <span class="highlight">divertida!</span></h1>
+            <p>Aprenda, jogue e desbloqueie novos mundos. Prepare-se para uma jornada incrível com a ajuda da nossa IA educacional.</p>
+            <button class="btn-start" onclick="document.getElementById('trilha').scrollIntoView({behavior: 'smooth'})">Começar Aventura</button>
+        </div>
+        <div class="hero-image">
+            <div class="floating-element">🎮➕➖✖️➗</div>
+        </div>
+    </section>
+
+    <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+        <path fill="#ffffff" fill-opacity="1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,170.7C960,160,1056,192,1152,208C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+
+    <section id="reward-section" class="rewards-section hidden">
+        <h2>🎁 Você tem Baús Mágicos!</h2>
+        <p>Você completou desafios e ganhou <span id="chest-count">0</span> baú(s)! Abra para ganhar um novo avatar.</p>
+        <div class="chest-container" onclick="openLootBox()">
+            <div class="chest shake-chest">📦✨</div>
+            <button class="btn-primary">Abrir Baú Mágico!</button>
+        </div>
+    </section>
+
+    <section id="trilha" class="trilha-section">
+        <h2>Sua Trilha de Aprendizado</h2>
+        <main class="levels-grid">
+            <button class="level-btn" onclick="goToStudy('soma')" id="btn-soma">➕ Adição</button>
+            <button class="level-btn locked" onclick="goToStudy('subtracao')" id="btn-subtracao">🔒 Subtração</button>
+            <button class="level-btn locked" onclick="goToStudy('multiplicacao')" id="btn-multiplicacao">🔒 Multiplicação</button>
+            <button class="level-btn locked" onclick="goToStudy('divisao')" id="btn-divisao">🔒 Divisão</button>
+        </main>
+        <button class="reset-btn" onclick="resetProgress()" style="margin-top: 30px;">Reiniciar Progresso</button>
+    </section>
+
+    <section class="games-section">
+        <h2>🕹️ Zona de Diversão</h2>
+        <p>Pratique o que aprendeu em minigames incríveis!</p>
+        <div class="games-grid">
+            <div class="game-card snake" onclick="window.location.href='html/cobrinha.html'">
+                <div class="game-icon">🐍</div>
+                <h3>Cobrinha Matemática</h3>
+            </div>
+            <div class="game-card maze" onclick="window.location.href='html/tunel.html'">
+                <div class="game-icon">🌀</div>
+                <h3>Labirinto dos Números</h3>
+            </div>
+            <div class="game-card memory" onclick="window.location.href='html/magica.html'">
+                <div class="game-icon">🃏</div>
+                <h3>Memória Genial</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-section">
+        <h2>📺 Cineminha Matemático</h2>
+        <p>Descanse um pouco e aprenda cantando!</p>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/n42VndF_B1s?si=WpS0V-8E3_xN98zM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section class="parents-section">
+        <h2>👨‍👩‍👧 Espaço dos Pais e Responsáveis</h2>
+        <div class="parents-content">
+            <p><strong>Bem-vindos ao Aventuras SENAI!</strong> Este projeto foi cuidadosamente desenvolvido pensando no desenvolvimento cognitivo e intelectual das crianças na fase inicial do ensino fundamental. Sabemos que a matemática pode ser um desafio, por isso transformamos o aprendizado em uma jornada lúdica e recompensadora.</p>
+            <p>Utilizando metodologias ativas de <em>Gamificação</em>, nossa plataforma incentiva o aluno a progredir no seu próprio ritmo. A cada desafio superado, a criança adquire confiança e é recompensada com baús de personalização, estimulando a continuidade do estudo através do reforço positivo.</p>
+            <p>Além disso, contamos com a <strong>Rellu</strong>, nossa Inteligência Artificial Educacional, que atua como uma tutora amigável, pronta para guiar e encorajar seu pequeno herói num ambiente digital 100% seguro e focado na educação.</p>
+        </div>
+    </section>
+
+    <div id="rellu-chat" class="rellu-container hidden">
+        <div class="rellu-header">
+            <span>🤖 Rellu - IA Tutora</span>
+            <button onclick="toggleRellu()">❌</button>
+        </div>
+        <div class="rellu-messages" id="rellu-messages">
+            <div class="msg rellu" id="rellu-greeting">Olá! Eu sou a Rellu. Prontos para estudar?</div>
+        </div>
+        <div class="rellu-input">
+            <input type="text" id="rellu-user-input" placeholder="Pergunte algo...">
+            <button onclick="enviarMensagemRellu()">Enviar</button>
+        </div>
+    </div>
+    <script src="scripts/script.js"></script>
+    <script src="script/scriptIA.js"></script> </body>
+</html>
+</body>
+</html>

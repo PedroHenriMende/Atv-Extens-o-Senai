@@ -1,0 +1,61 @@
+.game-container { max-width: 800px; margin-top: 20px; position: relative; }
+.game-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #ccc; padding-bottom: 15px; margin-bottom: 15px; }
+.btn-back { padding: 10px 15px; font-size: 1rem; }
+.score-board { font-size: 1.2rem; font-weight: bold; color: #E91E63; background: #FCE4EC; padding: 10px 20px; border-radius: 15px; }
+
+/* Grade do Jogo da Memória */
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px auto;
+    perspective: 1000px; /* Para o efeito 3D de virar a carta */
+}
+
+/* Cartas */
+.memory-card {
+    width: 100%;
+    height: 120px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+}
+
+.memory-card:active { transform: scale(0.95); transition: transform 0.2s; }
+.memory-card.flip { transform: rotateY(180deg); cursor: default; }
+
+.front-face, .back-face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.front-face {
+    background: white;
+    color: #E91E63;
+    border: 3px solid #E91E63;
+    transform: rotateY(180deg);
+}
+
+.back-face {
+    background: linear-gradient(135deg, #E91E63, #9C27B0);
+    color: white;
+    font-size: 3rem;
+    border: 3px solid #fff;
+}
+
+/* Modal de Fim de Jogo */
+#game-over-modal {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: white; padding: 40px; border-radius: 20px; text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5); border: 4px solid #E91E63; z-index: 100; width: 80%;
+}

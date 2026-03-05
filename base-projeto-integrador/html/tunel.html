@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labirinto dos Números 🌀</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tunel.css">
+</head>
+<body>
+
+    <div id="tunel-alert-modal" class="modal hidden">
+        <div class="modal-content bounce-in" style="text-align: center; max-width: 400px; background: white; border-radius: 20px; padding: 30px;">
+            <div id="tunel-alert-icon" style="font-size: 4rem; margin-bottom: 10px;">🏆</div>
+            <h2 id="tunel-alert-title" style="color: #1a1a2e; margin-bottom: 10px;">Vitória!</h2>
+            <p id="tunel-alert-message" style="font-size: 1.2rem; margin-bottom: 20px; color: #333;">Você completou o labirinto!</p>
+            <button id="tunel-alert-ok" class="btn-action" style="background: #4CAF50;">Continuar</button>
+        </div>
+    </div>
+
+    <div class="tunnel-container">
+        <button class="btn-action btn-voltar" onclick="window.location.href='../index.html'">⬅ Voltar</button>
+        
+        <h1>Labirinto dos Números 🌀</h1>
+        <p>Resolva as contas para atravessar o túnel escuro!</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="tunnel-progress"></div>
+            <span class="player-icon" id="player-avatar">🏃</span>
+        </div>
+
+        <div class="question-box" id="tunnel-question">
+            Carregando...
+        </div>
+
+        <div class="input-area">
+            <input type="number" id="tunnel-answer" class="answer-input" placeholder="?">
+            <button class="btn-action" onclick="checkTunnelAnswer()">Avançar 🚀</button>
+        </div>
+
+        <div class="feedback" id="tunnel-feedback"></div>
+    </div>
+
+    <script src="../scripts/scriptTunel.js"></script>
+</body>
+</html>

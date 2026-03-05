@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Jogo - Matemática</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/activity.css">
+</head>
+<body id="page-activity">
+    <div class="container card">
+        <header class="game-header">
+            <h1 id="game-title">Desafio!</h1>
+            <div class="score-board">Pergunta <span id="current-question">1</span>/4</div>
+        </header>
+
+        <div id="game-area">
+            <h2 id="math-problem" class="problem-text">2 + 2 = ?</h2>
+            <div id="options-container" class="options-grid">
+                </div>
+        </div>
+
+        <div id="result-area" class="hidden">
+            <h2 id="result-message"></h2>
+            <p id="result-score"></p>
+            <button class="btn-primary" onclick="window.location.href='../index.html'">Voltar ao Mapa</button>
+            <button class="btn-secondary hidden" id="btn-retry" onclick="location.reload()">Tentar Novamente</button>
+        </div>
+    </div>
+    
+    <script src="/scripts/activity.js"></script>
+</body>
+</html>

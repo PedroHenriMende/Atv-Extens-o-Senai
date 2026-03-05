@@ -1,0 +1,95 @@
+/* --- VISUAL DA PÁGINA DA COBRINHA --- */
+.game-container {
+    max-width: 600px;
+    margin-top: 20px;
+    position: relative;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.btn-back {
+    padding: 10px 15px;
+    font-size: 1rem;
+    box-shadow: 0 4px 0 #CCAC00;
+}
+
+.score-board {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--orange);
+    background: var(--bg-color);
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 2px solid var(--orange);
+}
+
+.problem-area {
+    margin: 20px 0;
+}
+
+.problem-area h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.problem-area p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.canvas-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+    width: fit-content;
+}
+
+/* O quadrado onde o jogo roda */
+canvas {
+    background-color: #A2D149; /* Verde estilo grama */
+    border: 8px solid #578A34;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    display: block;
+}
+
+.controls-hint {
+    margin-top: 20px;
+    color: #888;
+    font-size: 1.1rem;
+}
+
+/* Tela de Game Over */
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    border: 4px solid var(--orange);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    width: 80%;
+}
+
+#game-over h2 {
+    color: #E74C3C;
+    font-size: 2.5rem;
+}
+
+#game-over p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
